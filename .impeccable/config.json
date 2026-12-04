@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T00:12:41.985Z",
+        "reason": "Deliberate 'pizarra' results ribbon of the chosen Billete 717 direction; pauses on hover, disabled under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T00:12:41.998Z",
+        "reason": "False positive: flagged lists/rows (clauses, FAQ, board rows) are hairline-ruled lists with vertical padding, not boxed containers"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "servicios.html"
+        ],
+        "createdAt": "2026-12-04T00:12:42.012Z",
+        "reason": "Deliberate 'pizarra' results ribbon of the chosen Billete 717 direction; pauses on hover, disabled under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "servicios.html"
+        ],
+        "createdAt": "2026-12-04T00:12:42.024Z",
+        "reason": "False positive: flagged lists/rows (clauses, FAQ, board rows) are hairline-ruled lists with vertical padding, not boxed containers"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "portafolio.html"
+        ],
+        "createdAt": "2026-12-04T00:12:42.037Z",
+        "reason": "Deliberate 'pizarra' results ribbon of the chosen Billete 717 direction; pauses on hover, disabled under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "portafolio.html"
+        ],
+        "createdAt": "2026-12-04T00:12:42.050Z",
+        "reason": "False positive: flagged lists/rows (clauses, FAQ, board rows) are hairline-ruled lists with vertical padding, not boxed containers"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T00:12:45.522Z",
+        "reason": "Brand-pinned palette: user asked to keep the existing maroon/cream palette (PRODUCT.md Brand Commitments)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "servicios.html"
+        ],
+        "createdAt": "2026-12-04T00:12:45.536Z",
+        "reason": "Brand-pinned palette: user asked to keep the existing maroon/cream palette (PRODUCT.md Brand Commitments)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "portafolio.html"
+        ],
+        "createdAt": "2026-12-04T00:12:45.550Z",
+        "reason": "Brand-pinned palette: user asked to keep the existing maroon/cream palette (PRODUCT.md Brand Commitments)"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-04T01:01:40.586Z",
+        "reason": "body overflow-x: clip only prevents horizontal scroll; no tooltips or popovers escape the body"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "servicios.html"
+        ],
+        "createdAt": "2026-12-04T01:01:40.616Z",
+        "reason": "body overflow-x: clip only prevents horizontal scroll; no tooltips or popovers escape the body"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "portafolio.html"
+        ],
+        "createdAt": "2026-12-04T01:01:40.644Z",
+        "reason": "body overflow-x: clip only prevents horizontal scroll; no tooltips or popovers escape the body"
+      }
+    ]
+  }
+}

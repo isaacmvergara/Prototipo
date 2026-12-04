@@ -1,0 +1,2727 @@
+/* ==========================================================================
+   717 SOCIAL CREATIVE — HOJA DE ESTILOS
+   Mundo visual: "Billete 717". El sitio se construye como un billete impreso:
+   papel de seguridad, guilloché granate, fracciones perforadas, números de
+   serie y una pizarra de resultados.
+
+   Índice
+   01. Variables (colores, tipografías, medidas, curvas)
+   02. Reset y base
+   03. Superficies del navegador (selección, foco, scroll)
+   04. Utilidades (contenedor, serie, botones, guilloché)
+   05. Header y navegación
+   06. Hero / billete principal
+   07. Tómbola (números que ruedan)
+   08. Cinta de pizarra (marquee)
+   09. Reverso (quiénes somos)
+   10. Pizarra de resultados (portafolio en inicio)
+   11. Talonario de servicios (inicio)
+   12. Fracciones ganadoras (testimonios)
+   13. Letra pequeña (FAQ)
+   14. Cierre / CTA final
+   15. Footer
+   16. Modal de contacto
+   17. Página: Servicios
+   18. Página: Portafolio + lightbox
+   19. Animaciones de entrada
+   20. Responsive
+   21. Movimiento reducido
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. VARIABLES
+   Cambia aquí la paleta y las fuentes para todo el sitio.
+   ========================================================================== */
+:root {
+    /* --- Paleta de marca --- */
+    --granate: #8F1D1D;          /* color principal de la marca */
+    --granate-deep: #6B1515;     /* granate oscuro: campos de cierre */
+    --granate-night: #3E0C0C;    /* granate casi negro: sombras de tinta */
+    --papel: #F3E9DC;            /* papel de seguridad (fondo principal) */
+    --papel-card: #F8F1E7;       /* papel del billete, un punto más claro */
+    --papel-deep: #E9D9C4;       /* papel envejecido: bandas y talones */
+    --arena: #D4A373;            /* acento ÚNICO de acción (botones, activos) */
+    --arena-hover: #DDB385;
+    --tinta: #1E1716;            /* tinta negra: texto y línea clave */
+    --tinta-soft: #5E4F48;       /* texto secundario sobre papel (≈6.9:1) */
+    --papel-on-granate: #F0D9CF; /* texto secundario sobre granate */
+    --linea: rgba(30, 23, 22, 0.85);      /* línea clave del billete */
+    --linea-suave: rgba(30, 23, 22, 0.16);
+
+    /* --- Tipografías --- */
+    --font-display: 'Bricolage Grotesque', 'Onest', system-ui, sans-serif;
+    --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+    /* --- Escala tipográfica fluida --- */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1.0625rem;
+    --fs-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    --fs-2xl: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem);
+    --fs-3xl: clamp(2.6rem, 1.6rem + 4vw, 5.5rem);
+
+    /* --- Medidas --- */
+    --container: 1280px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --section-y: clamp(5rem, 10vw, 9rem);
+    --radius: 6px;               /* esquinas apenas redondeadas, papel cortado */
+    --header-h: 76px;
+
+    /* --- Curvas de movimiento --- */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* --- Sombras: papel apoyado sobre la mesa --- */
+    --shadow-paper: 0 1px 0 rgba(30, 23, 22, 0.06), 0 12px 20px -14px rgba(62, 12, 12, 0.4);
+    --shadow-lift: 0 2px 0 rgba(30, 23, 22, 0.06), 0 18px 28px -16px rgba(62, 12, 12, 0.45);
+}
+
+
+/* ==========================================================================
+   02. RESET Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--tinta);
+    background-color: var(--papel);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Fibras del papel: ruido muy sutil sobre todo el fondo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+img,
+video,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    font-variation-settings: "wdth" 85;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 500;
+    padding: 0.75rem 1rem;
+    background: var(--tinta);
+    color: var(--papel);
+    border-radius: var(--radius);
+    transition: top 200ms var(--ease-out);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+
+/* ==========================================================================
+   03. SUPERFICIES DEL NAVEGADOR
+   Lo que no dibujamos también lleva la marca.
+   ========================================================================== */
+::selection {
+    background: var(--granate);
+    color: var(--papel);
+}
+
+:focus-visible {
+    outline: 2px solid var(--granate);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.talonario :focus-visible,
+.board :focus-visible,
+.closer :focus-visible,
+.site-footer :focus-visible,
+.process :focus-visible,
+.lightbox :focus-visible {
+    outline-color: var(--arena);
+}
+
+html {
+    scrollbar-color: var(--granate) var(--papel-deep);
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--papel-deep);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--granate);
+    border: 3px solid var(--papel-deep);
+    border-radius: 12px;
+}
+
+
+/* ==========================================================================
+   04. UTILIDADES
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Texto de serie / datos impresos: mono tabular en mayúsculas */
+.serial {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Énfasis dentro de titulares: granate + subrayado de imprenta */
+.mark {
+    color: var(--granate);
+    font-style: normal;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 0.07em;
+    background-position: 0 94%;
+    background-repeat: no-repeat;
+}
+
+/* --- Botones ---
+   Regla del mundo: el arena solo aparece donde se puede actuar.
+   Al presionar, el botón se invierte a granate y se hunde un 3%. */
+.btn {
+    --btn-bg: var(--arena);
+    --btn-fg: var(--tinta);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0.85rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: var(--btn-fg);
+    background: var(--btn-bg);
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--radius);
+    white-space: nowrap;
+    transition:
+        transform 160ms var(--ease-out),
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.btn i {
+    transition: transform 200ms var(--ease-out);
+}
+
+.btn:active {
+    transform: scale(0.97);
+    --btn-bg: var(--granate);
+    --btn-fg: var(--papel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        --btn-bg: var(--arena-hover);
+    }
+
+    .btn:hover .fa-arrow-right {
+        transform: translateX(3px);
+    }
+}
+
+.btn--ink {
+    --btn-bg: var(--tinta);
+    --btn-fg: var(--papel);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn--ink:hover {
+        --btn-bg: var(--granate-deep);
+    }
+}
+
+.btn--line {
+    --btn-bg: transparent;
+    --btn-fg: currentColor;
+    border-color: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn--line:hover {
+        --btn-bg: rgba(212, 163, 115, 0.18);
+    }
+}
+
+/* Enlace de texto con flecha */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    border-bottom: 1.5px solid currentColor;
+    padding-bottom: 2px;
+    transition: gap 200ms var(--ease-out), color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .link-arrow:hover {
+        gap: 0.8rem;
+        color: var(--granate);
+    }
+}
+
+/* Encabezado de sección: título + nota a la derecha */
+.section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem 4rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-head h2 {
+    font-size: var(--fs-2xl);
+}
+
+.section-head p {
+    color: var(--tinta-soft);
+    font-size: var(--fs-lg);
+    max-width: 44ch;
+}
+
+/* Guilloché: el SVG se genera en script.js dentro de [data-guilloche] */
+.guilloche {
+    position: absolute;
+    pointer-events: none;
+    color: var(--granate);
+}
+
+.guilloche svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.guilloche path,
+.guilloche circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.35; /* en unidades del SVG (viewBox de 200) */
+}
+
+
+/* ==========================================================================
+   05. HEADER Y NAVEGACIÓN
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-h);
+    transition: background-color 250ms ease, box-shadow 250ms ease, transform 350ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+    background-color: rgba(243, 233, 220, 0.96);
+    box-shadow: 0 1px 0 var(--linea-suave);
+}
+
+.site-header.is-hidden {
+    transform: translateY(-100%);
+}
+
+.nav {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* Logo: el PNG se usa como máscara para poder recolorearlo con CSS */
+.logo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 84px;
+    aspect-ratio: 964 / 709;
+    background-color: var(--granate);
+    -webkit-mask: url("logo.png") center / contain no-repeat;
+    mask: url("logo.png") center / contain no-repeat;
+    transition: transform 200ms var(--ease-out);
+}
+
+.logo:active {
+    transform: scale(0.96);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.nav-links > a:not(.btn) {
+    position: relative;
+    padding: 0.6rem 0.9rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Indicador de página activa: una perforación bajo el enlace */
+.nav-links > a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.3rem;
+    border-top: 2px dashed var(--granate);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms var(--ease-out);
+}
+
+.nav-links > a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-links > a:not(.btn):hover::after {
+        transform: scaleX(1);
+    }
+}
+
+.nav-links .btn {
+    margin-left: 0.75rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+}
+
+.nav-social,
+.menu-backdrop {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--radius);
+    position: relative;
+    z-index: 2;
+    background: var(--papel);
+}
+
+.menu-toggle span {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    height: 2px;
+    background: var(--tinta);
+    transition: transform 250ms var(--ease-out), opacity 150ms ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 16px; }
+.menu-toggle span:nth-child(2) { top: 22px; }
+.menu-toggle span:nth-child(3) { top: 28px; }
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+
+/* ==========================================================================
+   06. HERO / BILLETE PRINCIPAL
+   ========================================================================== */
+.hero {
+    padding-top: calc(var(--header-h) + clamp(0.5rem, 1.2vw, 1rem));
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    overflow-x: clip; /* la entrada girada del talón no debe ensanchar la página en móvil */
+}
+
+/* Billete: papel + línea clave + muescas en la perforación */
+.ticket {
+    --stub-w: clamp(230px, 21vw, 290px);
+    --notch: 22px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stub-w);
+    background: var(--papel-card);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-paper);
+    isolation: isolate;
+}
+
+.ticket__body {
+    position: relative;
+    padding: clamp(1rem, 1.8vw, 1.5rem) clamp(1.25rem, 3vw, 2.75rem) clamp(1rem, 1.8vw, 1.5rem);
+    overflow: hidden;
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+/* Marco interior de seguridad (doble línea) */
+.ticket__body::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(143, 29, 29, 0.35);
+    outline: 1px solid rgba(143, 29, 29, 0.16);
+    outline-offset: 3px;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.ticket__top {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.35rem 0.5rem 0.9rem;
+    color: var(--granate);
+    border-bottom: 1px solid rgba(143, 29, 29, 0.3);
+}
+
+.ticket__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: clamp(1rem, 1.6vw, 1.5rem) 0.5rem 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 1.3rem + 2.8vw, 4.1rem);
+    max-width: 13ch;
+}
+
+.hero__lead {
+    margin-top: 1rem;
+    max-width: 46ch;
+    font-size: var(--fs-lg);
+    color: var(--tinta-soft);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.4rem;
+}
+
+/* Área del número: guilloché detrás + tómbola delante */
+.hero__number {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+}
+
+.hero__number .guilloche {
+    width: 125%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.ticket__bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(1rem, 1.6vw, 1.4rem);
+    padding: 0.75rem 0.5rem 0;
+    border-top: 1px solid rgba(143, 29, 29, 0.3);
+    color: var(--tinta-soft);
+}
+
+.ticket__social {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.ticket__social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--granate);
+    border: 1px solid rgba(143, 29, 29, 0.4);
+    border-radius: 50%;
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+
+.ticket__social a:active {
+    transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ticket__social a:hover {
+        background: var(--granate);
+        color: var(--papel);
+    }
+}
+
+/* Fracciones del billete (cuartos): la que te toca va rellena */
+.fractions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.fractions span {
+    display: grid;
+    place-items: center;
+    min-width: 2.6rem;
+    height: 1.7rem;
+    padding-inline: 0.4rem;
+    border: 1px solid rgba(143, 29, 29, 0.45);
+    border-radius: 3px;
+    color: var(--granate);
+}
+
+.fractions span:first-child {
+    color: var(--papel);
+    background: var(--granate);
+    border-color: var(--granate);
+}
+
+/* --- Talón / fracción desprendible = CTA principal --- */
+.stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.25rem, 2vw, 1.75rem);
+    color: var(--papel);
+    background: var(--granate);
+    border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+    text-align: left;
+    cursor: pointer;
+    transform-origin: 0 100%;
+    transition: transform 450ms var(--ease-out);
+}
+
+/* Perforación vertical entre cuerpo y talón */
+.stub::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: -1px;
+    border-left: 2px dashed rgba(243, 233, 220, 0.85);
+}
+
+/* Muescas (medios círculos mordidos) arriba y abajo de la perforación */
+.ticket__notch {
+    position: absolute;
+    right: calc(var(--stub-w) - var(--notch) / 2);
+    width: var(--notch);
+    height: var(--notch);
+    background: var(--papel);
+    border: 1.5px solid var(--linea);
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.ticket__notch--top {
+    top: calc(var(--notch) / -2 - 1.5px);
+    clip-path: inset(50% -2px -2px -2px);
+}
+
+.ticket__notch--bottom {
+    bottom: calc(var(--notch) / -2 - 1.5px);
+    clip-path: inset(-2px -2px 50% -2px);
+}
+
+.stub__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.2rem + 1.7vw, 2.75rem);
+    font-weight: 750;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-variation-settings: "wdth" 80;
+}
+
+.stub__text {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--papel-on-granate);
+}
+
+.stub__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+    color: var(--tinta);
+    background: var(--arena);
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background-color 200ms ease;
+}
+
+.stub__cta i {
+    font-size: 1.35rem;
+}
+
+.stub__barcode {
+    height: 42px;
+    background: repeating-linear-gradient(90deg,
+        var(--papel) 0 2px, transparent 2px 4px,
+        var(--papel) 4px 5px, transparent 5px 8px,
+        var(--papel) 8px 11px, transparent 11px 12px,
+        var(--papel) 12px 13px, transparent 13px 16px);
+    opacity: 0.85;
+}
+
+/* Interacción firma: la fracción se "arranca" por la perforación */
+@media (hover: hover) and (pointer: fine) {
+    .stub:hover {
+        transform: translateX(8px) rotate(1.4deg);
+    }
+
+    .stub:hover .stub__cta {
+        background: var(--arena-hover);
+    }
+}
+
+.stub:active {
+    transform: translateX(14px) rotate(2.6deg);
+    transition-duration: 160ms;
+}
+
+.stub:active .stub__cta {
+    background: var(--papel);
+}
+
+
+/* ==========================================================================
+   07. TÓMBOLA — los dígitos ruedan hasta 717
+   ========================================================================== */
+.tombola {
+    position: relative;
+    display: flex;
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 3rem + 13vw, 16rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    color: var(--granate);
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tombola:active {
+    transform: scale(0.98);
+}
+
+.tombola__digit {
+    position: relative;
+    display: block;
+    height: 1.04em;
+    overflow: hidden;
+    /* Máscara: los números se desvanecen arriba y abajo como dentro del bombo */
+    -webkit-mask: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.tombola__reel {
+    display: flex;
+    flex-direction: column;
+}
+
+.tombola__reel span {
+    display: block;
+    height: 1.04em;
+    line-height: 1.04;
+    text-align: center;
+}
+
+.tombola__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    padding: 0.3rem 0.6rem;
+    color: var(--granate);
+    background: var(--papel-card);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero__number:hover .tombola__hint {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================================================
+   08. CINTA DE PIZARRA (marquee)
+   ========================================================================== */
+.ribbon {
+    overflow: hidden;
+    color: var(--papel);
+    background: var(--tinta);
+}
+
+.ribbon__track {
+    display: flex;
+    width: max-content;
+    animation: ribbon 42s linear infinite;
+}
+
+.ribbon:hover .ribbon__track {
+    animation-play-state: paused;
+}
+
+.ribbon__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.05rem 1.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    font-variation-settings: "wdth" 80;
+    white-space: nowrap;
+    border-right: 1px solid rgba(243, 233, 220, 0.18);
+}
+
+.ribbon__item b {
+    display: grid;
+    place-items: center;
+    min-width: 2.8rem;
+    height: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--tinta);
+    background: var(--papel);
+    border-radius: 3px;
+}
+
+@keyframes ribbon {
+    to { transform: translateX(-50%); }
+}
+
+
+/* ==========================================================================
+   09. REVERSO — quiénes somos
+   Se lee como la cara posterior del billete: condiciones en letra clara.
+   ========================================================================== */
+.reverso {
+    padding-block: var(--section-y);
+}
+
+.reverso__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3rem clamp(3rem, 7vw, 7rem);
+    align-items: start;
+}
+
+.reverso__intro {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+}
+
+.reverso__intro h2 {
+    font-size: var(--fs-2xl);
+}
+
+.reverso__intro p {
+    margin-top: 1.5rem;
+    color: var(--tinta-soft);
+    font-size: var(--fs-lg);
+    max-width: 38ch;
+}
+
+/* Sello circular que gira con el scroll (variable --stamp-rot desde JS) */
+.stamp {
+    width: clamp(120px, 12vw, 150px);
+    aspect-ratio: 1;
+    margin-top: 2.5rem;
+    color: var(--granate);
+    rotate: var(--stamp-rot, -8deg);
+}
+
+.stamp text {
+    font-family: var(--font-mono);
+    font-size: 9.2px;
+    letter-spacing: 0.2em;
+    fill: currentColor;
+}
+
+.clauses {
+    list-style: none;
+    border-top: 1.5px solid var(--tinta);
+}
+
+.clause {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 2rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--linea-suave);
+}
+
+.clause h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: 0.75rem;
+}
+
+.clause p {
+    color: var(--tinta-soft);
+    max-width: 56ch;
+}
+
+
+/* ==========================================================================
+   10. PIZARRA DE RESULTADOS — portafolio en el inicio
+   ========================================================================== */
+.board {
+    padding-block: var(--section-y);
+    color: var(--papel);
+    background: var(--tinta);
+}
+
+.board .section-head p {
+    color: rgba(243, 233, 220, 0.72);
+}
+
+.board__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.board__list {
+    border-top: 1px solid rgba(243, 233, 220, 0.25);
+}
+
+.board__row {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    width: 100%;
+    padding: 1.35rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(243, 233, 220, 0.25);
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.board__place {
+    color: rgba(243, 233, 220, 0.62);
+}
+
+.board__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1rem + 1.3vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variation-settings: "wdth" 82;
+}
+
+.board__format {
+    color: rgba(243, 233, 220, 0.62);
+    text-align: right;
+}
+
+.board__row[aria-selected="true"] {
+    color: var(--tinta);
+    background: var(--arena);
+    padding-left: 1.25rem;
+}
+
+.board__row[aria-selected="true"] .board__place,
+.board__row[aria-selected="true"] .board__format {
+    color: var(--granate-night);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .board__row:not([aria-selected="true"]):hover {
+        background: rgba(243, 233, 220, 0.07);
+    }
+}
+
+/* Visor: la pieza seleccionada se revela de abajo arriba con clip-path */
+.board__viewer {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+}
+
+.board__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #2A211F;
+    border: 1.5px solid rgba(243, 233, 220, 0.85);
+    border-radius: var(--radius);
+}
+
+.board__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 650ms var(--ease-in-out);
+}
+
+.board__media.is-active {
+    clip-path: inset(0 0 0 0);
+    z-index: 1;
+}
+
+.board__media.was-active {
+    clip-path: inset(0 0 0 0);
+    transition: none;
+}
+
+.board__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: rgba(243, 233, 220, 0.72);
+}
+
+.board__more {
+    margin-top: 2.5rem;
+}
+
+
+/* ==========================================================================
+   11. TALONARIO DE SERVICIOS (inicio)
+   Fondo granate a sangre; cada servicio es un billete que se elige.
+   ========================================================================== */
+.talonario {
+    position: relative;
+    padding-block: var(--section-y);
+    color: var(--papel);
+    background: var(--granate);
+    overflow: hidden;
+}
+
+.talonario > .guilloche {
+    color: var(--papel);
+    opacity: 0.16;
+    width: 900px;
+    height: 900px;
+    right: -280px;
+    top: -240px;
+}
+
+.talonario .section-head p {
+    color: var(--papel-on-granate);
+}
+
+.talonario__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.talonario__tabs {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(243, 233, 220, 0.3);
+}
+
+.talonario__tab {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0.5rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    font-variation-settings: "wdth" 85;
+    color: var(--papel-on-granate);
+    border-bottom: 1px solid rgba(243, 233, 220, 0.3);
+    transition: color 200ms ease, background-color 200ms ease;
+}
+
+.talonario__tab .serial {
+    min-width: 2.75rem;
+    opacity: 0.75;
+}
+
+.talonario__tab[aria-selected="true"] {
+    color: var(--tinta);
+    background: var(--arena);
+    padding-left: 1rem;
+}
+
+.talonario__tab[aria-selected="true"] .serial {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .talonario__tab:not([aria-selected="true"]):hover {
+        color: var(--papel);
+        background: rgba(243, 233, 220, 0.06);
+    }
+}
+
+/* Billete de servicio (papel sobre granate) */
+.service-ticket {
+    position: relative;
+    color: var(--tinta);
+    background: var(--papel-card);
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 28px -16px rgba(30, 5, 5, 0.6);
+    overflow: hidden;
+}
+
+.service-ticket__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: var(--granate);
+    border-bottom: 2px dashed rgba(143, 29, 29, 0.45);
+}
+
+.service-ticket__body {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    min-height: 380px;
+    transition: opacity 200ms ease, filter 200ms ease, transform 250ms var(--ease-out);
+}
+
+.service-ticket__body.is-swapping {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+}
+
+.service-ticket > .guilloche {
+    width: 340px;
+    height: 340px;
+    right: -110px;
+    bottom: -130px;
+    opacity: 0.45;
+}
+
+.service-ticket h3 {
+    position: relative;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem);
+    max-width: 14ch;
+    color: var(--granate);
+}
+
+.service-ticket__desc {
+    position: relative;
+    margin-top: 1rem;
+    font-size: var(--fs-lg);
+    max-width: 42ch;
+    color: var(--tinta-soft);
+}
+
+.includes {
+    position: relative;
+    list-style: none;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 46ch;
+}
+
+.includes li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.includes li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--granate);
+    border-radius: 50%;
+    translate: 0 1px;
+}
+
+.service-ticket__foot {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.talonario__more {
+    margin-top: 2.5rem;
+    color: var(--papel);
+}
+
+
+/* ==========================================================================
+   12. FRACCIONES GANADORAS — testimonios
+   ========================================================================== */
+.winners {
+    padding-block: var(--section-y);
+}
+
+.winners__row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+}
+
+.fraction {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--papel-card);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-paper);
+    rotate: var(--tilt, 0deg);
+    transition: rotate 450ms var(--ease-out), box-shadow 300ms ease, translate 450ms var(--ease-out);
+}
+
+.fraction:nth-child(1) { --tilt: -1.2deg; }
+.fraction:nth-child(2) { --tilt: 0.8deg; margin-top: 2.5rem; }
+.fraction:nth-child(3) { --tilt: -0.5deg; margin-top: 1rem; }
+
+@media (hover: hover) and (pointer: fine) {
+    .fraction:hover {
+        rotate: 0deg;
+        translate: 0 -4px;
+        box-shadow: var(--shadow-lift);
+    }
+}
+
+.fraction__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    color: var(--granate);
+    border-bottom: 2px dashed rgba(143, 29, 29, 0.4);
+}
+
+.fraction blockquote {
+    padding: 1.5rem 1.25rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-variation-settings: "wdth" 92;
+}
+
+/* Premio: línea impresa del billete, no una tarjeta de cifra */
+.fraction__prize {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0 1.25rem;
+    padding: 0.7rem 0 0.1rem;
+    color: var(--granate);
+    border-top: 1px solid rgba(143, 29, 29, 0.35);
+}
+
+.fraction__prize span:last-child {
+    color: var(--tinta);
+}
+
+.fraction figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+}
+
+.fraction__avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--granate);
+    border: 1.5px solid var(--granate);
+    border-radius: 50%;
+}
+
+.fraction figcaption strong {
+    display: block;
+    line-height: 1.2;
+}
+
+.fraction figcaption span {
+    font-size: var(--fs-sm);
+    color: var(--tinta-soft);
+}
+
+
+/* ==========================================================================
+   13. LETRA PEQUEÑA — FAQ
+   ========================================================================== */
+.fine-print {
+    position: relative;
+    padding-block: var(--section-y);
+    background: var(--papel-deep);
+    border-top: 1.5px solid var(--tinta);
+}
+
+/* Borde superior perforado: fila de agujeros punzonados bajo la línea */
+.fine-print::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0 auto;
+    height: 10px;
+    background: var(--papel);
+    -webkit-mask: radial-gradient(circle at 9px 5px, #000 3px, transparent 3.5px) 0 0 / 18px 10px repeat-x;
+    mask: radial-gradient(circle at 9px 5px, #000 3px, transparent 3.5px) 0 0 / 18px 10px repeat-x;
+}
+
+.fine-print__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem clamp(3rem, 6vw, 6rem);
+    align-items: start;
+}
+
+.fine-print h2 {
+    font-size: var(--fs-2xl);
+}
+
+.fine-print__intro p {
+    margin-top: 1.25rem;
+    color: var(--tinta-soft);
+    max-width: 36ch;
+}
+
+.fine-print__intro .link-arrow {
+    margin-top: 1.5rem;
+}
+
+.faq {
+    border-top: 1.5px solid var(--tinta);
+}
+
+/* Microtexto de seguridad: una línea impresa que se repite */
+.microtext {
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0.35rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: var(--granate);
+    border-bottom: 1px solid rgba(30, 23, 22, 0.25);
+}
+
+.faq__n {
+    flex: none;
+    width: 2.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--granate);
+}
+
+.faq__text {
+    flex: 1;
+}
+
+.faq__item {
+    border-bottom: 1px solid rgba(30, 23, 22, 0.25);
+}
+
+.faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1.25rem 0;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    font-variation-settings: "wdth" 90;
+}
+
+/* Signo + que se convierte en − */
+.faq__icon {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--granate);
+}
+
+.faq__icon::before,
+.faq__icon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: currentColor;
+    translate: -50% -50%;
+    transition: rotate 250ms var(--ease-out);
+}
+
+.faq__icon::after {
+    rotate: 90deg;
+}
+
+.faq__q[aria-expanded="true"] .faq__icon::after {
+    rotate: 0deg;
+}
+
+/* Altura animada sin medir en JS: grid 0fr → 1fr */
+.faq__a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms var(--ease-out);
+}
+
+.faq__a > div {
+    overflow: hidden;
+}
+
+.faq__a p {
+    padding: 0 0 1.5rem 2.25rem;
+    max-width: 62ch;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--tinta-soft);
+}
+
+.faq__q[aria-expanded="true"] + .faq__a {
+    grid-template-rows: 1fr;
+}
+
+
+/* ==========================================================================
+   14. CIERRE / CTA FINAL
+   Un último talón gigante, a sangre en granate.
+   ========================================================================== */
+.closer {
+    position: relative;
+    padding-block: clamp(5rem, 11vw, 9rem);
+    color: var(--papel);
+    background: var(--granate-deep);
+    overflow: hidden;
+}
+
+/* Perforación superior: el cierre se "desprende" de la página */
+.closer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    border-top: 2px dashed rgba(243, 233, 220, 0.4);
+}
+
+/* 717 gigante en contorno, como marca de agua */
+.closer__mark {
+    position: absolute;
+    right: -2vw;
+    bottom: -0.12em;
+    font-family: var(--font-display);
+    font-size: clamp(14rem, 36vw, 34rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    font-variation-settings: "wdth" 75;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(243, 233, 220, 0.24);
+    pointer-events: none;
+    user-select: none;
+}
+
+.closer__inner {
+    position: relative;
+    max-width: 820px;
+}
+
+.closer h2 {
+    font-size: var(--fs-3xl);
+    max-width: 13ch;
+}
+
+.closer p {
+    margin-top: 1.5rem;
+    max-width: 44ch;
+    font-size: var(--fs-lg);
+    color: var(--papel-on-granate);
+}
+
+.closer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.closer .btn--line {
+    color: var(--papel);
+}
+
+
+/* ==========================================================================
+   15. FOOTER
+   ========================================================================== */
+.site-footer {
+    padding-top: clamp(3.5rem, 7vw, 5rem);
+    color: var(--papel);
+    background: var(--tinta);
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.footer__logo {
+    display: block;
+    width: 140px;
+    aspect-ratio: 964 / 709;
+    background-color: var(--papel);
+    -webkit-mask: url("logo.png") center / contain no-repeat;
+    mask: url("logo.png") center / contain no-repeat;
+}
+
+.footer__tag {
+    margin-top: 1.25rem;
+    max-width: 30ch;
+    color: rgba(243, 233, 220, 0.72);
+}
+
+.footer__col h3 {
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--arena);
+}
+
+.footer__col ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+}
+
+.footer__col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(243, 233, 220, 0.86);
+    transition: color 200ms ease;
+}
+
+.footer__col a i {
+    width: 1.1em;
+    color: var(--arena);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .footer__col a:hover {
+        color: var(--arena);
+    }
+}
+
+.footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    color: rgba(243, 233, 220, 0.6);
+    border-top: 2px dashed rgba(243, 233, 220, 0.2);
+}
+
+
+/* ==========================================================================
+   16. MODAL DE CONTACTO
+   Un billete que aparece centrado; ofrece las dos vías de contacto.
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: rgba(30, 23, 22, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+
+.modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 250ms ease, visibility 0s;
+}
+
+.modal__card {
+    position: relative;
+    width: min(520px, 100%);
+    color: var(--tinta);
+    background: var(--papel-card);
+    border: 1.5px solid var(--tinta);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(14px) scale(0.97);
+    transition: transform 200ms var(--ease-out);
+}
+
+.modal.is-open .modal__card {
+    transform: none;
+    transition-duration: 400ms;
+}
+
+.modal__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    color: var(--granate);
+    border-bottom: 2px dashed rgba(143, 29, 29, 0.45);
+}
+
+.modal__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: -0.5rem -0.5rem -0.5rem 0;
+    font-size: 1.1rem;
+    color: var(--tinta);
+    border-radius: 50%;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
+}
+
+.modal__close:active {
+    transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .modal__close:hover {
+        background: rgba(143, 29, 29, 0.1);
+    }
+}
+
+.modal__body {
+    padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.modal__body h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+}
+
+.modal__service {
+    margin-top: 0.9rem;
+    display: inline-block;
+    padding: 0.4rem 0.7rem;
+    color: var(--papel);
+    background: var(--granate);
+    border-radius: 3px;
+}
+
+.modal__body p {
+    margin-top: 1rem;
+    color: var(--tinta-soft);
+}
+
+.modal__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.modal__actions .btn {
+    width: 100%;
+}
+
+
+/* ==========================================================================
+   17. PÁGINA: SERVICIOS
+   ========================================================================== */
+.page-hero {
+    position: relative;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+}
+
+.page-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 2rem 4rem;
+}
+
+.page-hero h1 {
+    font-size: var(--fs-3xl);
+    max-width: 14ch;
+}
+
+.page-hero__lead {
+    font-size: var(--fs-lg);
+    color: var(--tinta-soft);
+    max-width: 44ch;
+}
+
+.page-hero__lead .btn {
+    margin-top: 1.75rem;
+}
+
+/* Índice de servicios: tira de anclas */
+.service-index {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.service-index a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    background: var(--papel-card);
+    border: 1px solid rgba(30, 23, 22, 0.35);
+    border-radius: 999px;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+}
+
+.service-index a .serial {
+    color: var(--granate);
+    transition: color 200ms ease;
+}
+
+.service-index a:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-index a:hover {
+        color: var(--papel);
+        background: var(--granate);
+        border-color: var(--granate);
+    }
+
+    .service-index a:hover .serial {
+        color: var(--arena);
+    }
+}
+
+/* Lista de billetes de servicio */
+.catalog {
+    padding-bottom: var(--section-y);
+}
+
+.catalog__list {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.catalog-ticket {
+    --stub-w: clamp(200px, 19vw, 250px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--stub-w);
+    background: var(--papel-card);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-paper);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+    transition: box-shadow 300ms ease, translate 450ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .catalog-ticket:hover {
+        box-shadow: var(--shadow-lift);
+        translate: 0 -3px;
+    }
+}
+
+.catalog-ticket:target {
+    outline: 3px solid var(--arena);
+    outline-offset: 4px;
+}
+
+.catalog-ticket__body {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 1.5rem 2.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.catalog-ticket__num {
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 75;
+    color: var(--granate);
+}
+
+.catalog-ticket h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem);
+}
+
+.catalog-ticket__desc {
+    margin-top: 0.9rem;
+    color: var(--tinta-soft);
+    max-width: 46ch;
+}
+
+.catalog-ticket .includes {
+    margin-top: 0.25rem;
+}
+
+.catalog-ticket__stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-left: 2px dashed rgba(143, 29, 29, 0.45);
+    background: rgba(143, 29, 29, 0.04);
+}
+
+.catalog-ticket__stub > .serial {
+    color: var(--granate);
+}
+
+.catalog-ticket__stub dl {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.catalog-ticket__stub dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-soft);
+}
+
+.catalog-ticket__stub dd {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.catalog-ticket__stub .btn {
+    width: 100%;
+    min-height: 46px;
+    padding-inline: 1rem;
+}
+
+/* Variante destacada: el billete con más demanda va en granate */
+.catalog-ticket--featured {
+    color: var(--papel);
+    background: var(--granate);
+    border-color: var(--tinta);
+}
+
+.catalog-ticket--featured .catalog-ticket__num,
+.catalog-ticket--featured h2 {
+    color: var(--papel);
+}
+
+.catalog-ticket--featured .catalog-ticket__desc,
+.catalog-ticket--featured .includes li {
+    color: var(--papel-on-granate);
+}
+
+.catalog-ticket--featured .includes li::before {
+    border-color: var(--arena);
+}
+
+.catalog-ticket--featured .catalog-ticket__stub {
+    border-left-color: rgba(243, 233, 220, 0.6);
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.catalog-ticket--featured .catalog-ticket__stub > .serial {
+    color: var(--arena);
+}
+
+.catalog-ticket--featured .catalog-ticket__stub dt {
+    color: var(--papel-on-granate);
+}
+
+/* Proceso: el orden importa, por eso va numerado */
+.process {
+    padding-block: var(--section-y);
+    color: var(--papel);
+    background: var(--tinta);
+}
+
+.process .section-head p {
+    color: rgba(243, 233, 220, 0.72);
+}
+
+.process__steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(243, 233, 220, 0.3);
+}
+
+.process__step {
+    position: relative;
+    padding: 2rem 1.5rem 0 0;
+}
+
+/* Luz que recorre los pasos al entrar en pantalla */
+.process__step::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 1.5rem;
+    height: 3px;
+    background: var(--arena);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 180ms);
+}
+
+.process__steps.is-in .process__step::before {
+    transform: scaleX(1);
+}
+
+.process__step h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-size: var(--fs-xl);
+}
+
+.process__num {
+    font-size: 2.4em;
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-variation-settings: "wdth" 75;
+    color: var(--arena);
+}
+
+.process__step p {
+    margin-top: 0.75rem;
+    color: rgba(243, 233, 220, 0.72);
+    max-width: 30ch;
+}
+
+
+/* ==========================================================================
+   18. PÁGINA: PORTAFOLIO + LIGHTBOX
+   ========================================================================== */
+.filters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    margin-bottom: 2rem;
+    background: var(--papel-card);
+    border: 1.5px solid var(--linea);
+    border-radius: calc(var(--radius) + 4px);
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    border-radius: var(--radius);
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+
+.filter-btn .serial {
+    color: var(--granate);
+}
+
+.filter-btn:active {
+    transform: scale(0.97);
+}
+
+.filter-btn[aria-selected="true"] {
+    color: var(--tinta);
+    background: var(--arena);
+}
+
+.filter-btn[aria-selected="true"] .serial {
+    color: var(--granate-night);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .filter-btn:not([aria-selected="true"]):hover {
+        background: rgba(143, 29, 29, 0.08);
+    }
+}
+
+.gallery {
+    padding-bottom: var(--section-y);
+}
+
+/* Mosaico tipo masonry con columnas CSS */
+.gallery__grid {
+    columns: 3 280px;
+    column-gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.piece {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-bottom: clamp(0.9rem, 2vw, 1.5rem);
+    break-inside: avoid;
+    overflow: hidden;
+    text-align: left;
+    background: var(--papel-deep);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radius);
+    cursor: zoom-in;
+    transition: opacity 250ms ease, transform 300ms var(--ease-out);
+}
+
+.piece[hidden] {
+    display: none;
+}
+
+.piece.is-filtering {
+    opacity: 0;
+    transform: scale(0.97);
+}
+
+.piece img,
+.piece video {
+    width: 100%;
+    height: auto;
+    transition: transform 700ms var(--ease-out);
+}
+
+.piece--video video {
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    background: var(--tinta);
+}
+
+.piece__tag {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    z-index: 2;
+    padding: 0.3rem 0.55rem;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 1px solid var(--tinta);
+    border-radius: 3px;
+}
+
+.piece__play {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--papel);
+    background: var(--granate);
+    border-radius: 50%;
+    font-size: 0.8rem;
+}
+
+.piece__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.8rem;
+    color: var(--papel);
+    background: var(--tinta);
+    border-top: 2px solid var(--granate);
+}
+
+.piece__caption strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .piece:hover img,
+    .piece:hover video {
+        transform: scale(1.04);
+    }
+}
+
+.piece:active {
+    transform: scale(0.985);
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: rgba(20, 15, 14, 0.96);
+    color: var(--papel);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 250ms ease, visibility 0s;
+}
+
+.lightbox__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem var(--gutter);
+    border-bottom: 2px dashed rgba(243, 233, 220, 0.2);
+}
+
+.lightbox__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.lightbox__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 1.25rem;
+}
+
+.lightbox__stage img,
+.lightbox__stage video {
+    max-width: min(100%, 1100px);
+    max-height: calc(100vh - 190px);
+    max-height: calc(100dvh - 190px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius);
+    transform: scale(0.97);
+    opacity: 0;
+    transition: transform 300ms var(--ease-out), opacity 250ms ease;
+}
+
+.lightbox__stage .is-shown {
+    transform: none;
+    opacity: 1;
+}
+
+.lightbox__nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+}
+
+.lightbox__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: var(--papel);
+    border: 1.5px solid rgba(243, 233, 220, 0.5);
+    border-radius: 50%;
+    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out);
+}
+
+.lightbox__btn:active {
+    transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lightbox__btn:hover {
+        color: var(--tinta);
+        background: var(--arena);
+        border-color: var(--arena);
+    }
+}
+
+
+/* ==========================================================================
+   19. ANIMACIONES DE ENTRADA
+   El contenido es visible por defecto; solo se oculta si JS está activo
+   (clase .js en <html>).
+   ========================================================================== */
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 700ms var(--ease-out),
+        transform 800ms var(--ease-out);
+    transition-delay: var(--d, 0ms);
+}
+
+.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Registro de color: campos planos que se "imprimen" de izquierda a derecha */
+.js [data-reveal="plate"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1000ms var(--ease-in-out);
+    transition-delay: var(--d, 0ms);
+}
+
+.js [data-reveal="plate"].is-in {
+    clip-path: inset(0 0 0 0);
+}
+
+/* Entrada del billete principal al cargar */
+.js .hero .ticket {
+    animation: ticket-in 900ms var(--ease-out) both;
+}
+
+.js .hero .stub {
+    animation: stub-in 1000ms var(--ease-out) 300ms both;
+}
+
+@keyframes ticket-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px) rotate(-0.5deg);
+    }
+}
+
+@keyframes stub-in {
+    from {
+        transform: translateX(24px) rotate(3deg);
+    }
+}
+
+
+/* ==========================================================================
+   20. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .ticket__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__number {
+        order: -1;
+        padding-block: 0.25rem 0.75rem;
+    }
+
+    .hero__number .guilloche {
+        width: min(115%, 560px);
+    }
+
+    .tombola {
+        font-size: clamp(6.5rem, 3rem + 16vw, 12rem);
+    }
+
+    .board__grid,
+    .talonario__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .board__viewer {
+        position: relative;
+        top: 0;
+        order: -1;
+        width: min(100%, 480px);
+    }
+
+    .catalog-ticket__body {
+        grid-template-columns: 4rem minmax(0, 1fr);
+    }
+
+    .catalog-ticket__body .includes {
+        grid-column: 2;
+    }
+
+    .process__steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 2.5rem;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    :root {
+        --header-h: 68px;
+    }
+
+    .logo {
+        width: 72px;
+    }
+
+    /* Menú móvil: un talón que baja desde arriba */
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: calc(var(--header-h) + 0.5rem) var(--gutter) 2rem;
+        background: var(--papel);
+        border-bottom: 1.5px solid var(--tinta);
+        box-shadow: var(--shadow-lift);
+        transform: translateY(-102%);
+        visibility: hidden;
+        transition: transform 420ms var(--ease-drawer), visibility 0s linear 420ms;
+    }
+
+    .nav-links.is-open {
+        transform: none;
+        visibility: visible;
+        transition: transform 420ms var(--ease-drawer), visibility 0s;
+    }
+
+    .nav-links > a:not(.btn) {
+        padding: 0.9rem 0;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variation-settings: "wdth" 85;
+        border-bottom: 1px solid var(--linea-suave);
+    }
+
+    .nav-links > a:not(.btn)::after {
+        left: auto;
+        right: 0;
+        width: 2.5rem;
+        bottom: 50%;
+    }
+
+    .nav-links .btn {
+        margin: 1.5rem 0 0;
+        min-height: 52px;
+    }
+
+    .nav-social {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        font-size: 1.25rem;
+        color: var(--granate);
+    }
+
+    .nav-social a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+    }
+
+    .menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: rgba(30, 23, 22, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 250ms ease, visibility 0s linear 250ms;
+    }
+
+    .menu-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 250ms ease, visibility 0s;
+    }
+
+    /* Billete en vertical: el talón pasa abajo */
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket__body {
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .stub {
+        border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+        transform-origin: 0 0;
+    }
+
+    .stub::before {
+        top: -1px;
+        bottom: auto;
+        left: 16px;
+        right: 16px;
+        border-left: 0;
+        border-top: 2px dashed rgba(243, 233, 220, 0.85);
+    }
+
+    .stub__barcode,
+    .ticket__notch {
+        display: none;
+    }
+
+    .stub:active {
+        transform: translateY(6px) rotate(0.8deg);
+    }
+
+    .section-head,
+    .reverso__grid,
+    .fine-print__grid,
+    .page-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reverso__intro {
+        position: relative;
+        top: 0;
+    }
+
+    /* El guilloché de cabecera queda detrás del texto: más tenue en móvil */
+    .service-ticket > .guilloche {
+        display: none;
+    }
+
+    .stamp {
+        display: none;
+    }
+
+    .clause {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .winners__row {
+        grid-template-columns: 1fr;
+    }
+
+    .fraction:nth-child(n) {
+        margin-top: 0;
+    }
+
+    .catalog-ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-ticket__stub {
+        border-left: 0;
+        border-top: 2px dashed rgba(143, 29, 29, 0.45);
+    }
+
+    .catalog-ticket--featured .catalog-ticket__stub {
+        border-top-color: rgba(243, 233, 220, 0.6);
+    }
+
+    .service-ticket__body {
+        min-height: 0;
+    }
+
+    /* Talonario en móvil: pestañas en fila deslizable, el billete justo debajo */
+    .talonario__tabs {
+        flex-direction: row;
+        gap: 0.4rem;
+        margin-inline: calc(var(--gutter) * -1);
+        padding: 0 var(--gutter) 0.5rem;
+        overflow-x: auto;
+        border-top: 0;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .talonario__tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .talonario__tab {
+        flex: none;
+        gap: 0.5rem;
+        padding: 0.6rem 0.9rem;
+        font-size: 1rem;
+        white-space: nowrap;
+        border: 1px solid rgba(243, 233, 220, 0.4);
+        border-radius: 999px;
+        scroll-snap-align: start;
+    }
+
+    .talonario__tab .serial {
+        min-width: 0;
+    }
+
+    .talonario__tab[aria-selected="true"] {
+        padding-left: 0.9rem;
+        border-color: var(--arena);
+    }
+}
+
+@media (max-width: 560px) {
+    .ticket__top .serial:nth-child(2),
+    .ticket__brand,
+    .service-ticket__valid {
+        display: none;
+    }
+
+    .ticket__top {
+        flex-wrap: nowrap;
+    }
+
+    .ticket__top .serial,
+    .service-ticket__head span {
+        white-space: nowrap;
+    }
+
+    /* El rosetón cabe entre la línea de serie y el titular */
+    .hero__number {
+        padding-block: 2.25rem 2rem;
+    }
+
+    .hero__number .guilloche {
+        width: min(72%, 270px);
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .board__row {
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+    }
+
+    .board__format {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .catalog-ticket__body {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-ticket__body .includes {
+        grid-column: auto;
+    }
+
+    .process__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .modal__actions {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        display: flex;
+    }
+
+    .filter-btn {
+        flex: 1;
+        justify-content: center;
+        padding-inline: 0.6rem;
+    }
+}
+
+
+/* ==========================================================================
+   21. MOVIMIENTO REDUCIDO
+   Menos movimiento, no cero: se conservan los fundidos de opacidad.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js [data-reveal] {
+        transform: none;
+        transition: opacity 300ms ease;
+    }
+
+    .js [data-reveal="plate"] {
+        clip-path: none;
+    }
+
+    .js .hero .ticket,
+    .js .hero .stub {
+        animation: none;
+    }
+
+    .ribbon__track {
+        animation: none;
+    }
+
+    .stub:hover,
+    .stub:active,
+    .fraction:hover,
+    .catalog-ticket:hover {
+        transform: none;
+        translate: none;
+    }
+
+    .board__media {
+        clip-path: none;
+        opacity: 0;
+        transition: opacity 300ms ease;
+    }
+
+    .board__media.is-active,
+    .board__media.was-active {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:25:20+00:00",
+  "title": "Design System: 717 social creative",
+  "extensions": {
+    "colorMeta": {
+      "granate": {
+        "role": "primary",
+        "displayName": "Ticket Maroon",
+        "canonical": "#8F1D1D",
+        "oklch": "oklch(42.6% 0.150 26.4)",
+        "tonalRamp": [
+          "#220000",
+          "#4C0003",
+          "#7C010B",
+          "#A1302C",
+          "#CA564E",
+          "#F47B71",
+          "#FAB7AF",
+          "#FFE9E6"
+        ]
+      },
+      "granate-deep": {
+        "role": "primary",
+        "displayName": "Closing Maroon",
+        "canonical": "#6B1515",
+        "oklch": "oklch(34.8% 0.120 26.0)",
+        "tonalRamp": [
+          "#210000",
+          "#4C0004",
+          "#721C1B",
+          "#953E38",
+          "#BD615A",
+          "#E6867D",
+          "#FFB5AD",
+          "#FFE9E6"
+        ]
+      },
+      "granate-night": {
+        "role": "primary",
+        "displayName": "Maroon Night",
+        "canonical": "#3E0C0C",
+        "oklch": "oklch(24.5% 0.078 25.0)",
+        "tonalRamp": [
+          "#210000",
+          "#42100F",
+          "#632D2A",
+          "#844B47",
+          "#AA6E69",
+          "#D1928C",
+          "#F9B7B1",
+          "#FFE9E6"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "canonical": "#F3E9DC",
+        "oklch": "oklch(93.8% 0.020 74.7)",
+        "tonalRamp": [
+          "#100A03",
+          "#2A2319",
+          "#463E34",
+          "#655C51",
+          "#887F73",
+          "#ACA397",
+          "#D3C9BC",
+          "#F7EDE0"
+        ]
+      },
+      "papel-card": {
+        "role": "neutral",
+        "displayName": "Ticket Card",
+        "canonical": "#F8F1E7",
+        "oklch": "oklch(96.1% 0.015 77.1)",
+        "tonalRamp": [
+          "#0F0A05",
+          "#28231C",
+          "#443F37",
+          "#635D54",
+          "#857F76",
+          "#AAA49A",
+          "#D0C9C0",
+          "#F4EDE3"
+        ]
+      },
+      "papel-deep": {
+        "role": "neutral",
+        "displayName": "Aged Paper",
+        "canonical": "#E9D9C4",
+        "oklch": "oklch(89.3% 0.033 74.8)",
+        "tonalRamp": [
+          "#130900",
+          "#2E2211",
+          "#4A3D2C",
+          "#695B49",
+          "#8C7E6B",
+          "#B1A28E",
+          "#D8C8B3",
+          "#FCECD7"
+        ]
+      },
+      "arena": {
+        "role": "secondary",
+        "displayName": "Sand",
+        "canonical": "#D4A373",
+        "oklch": "oklch(75.0% 0.086 65.3)",
+        "tonalRamp": [
+          "#190500",
+          "#381C00",
+          "#5B3608",
+          "#7F5323",
+          "#A47546",
+          "#CA9A6A",
+          "#F2C08F",
+          "#FFEBD8"
+        ]
+      },
+      "arena-hover": {
+        "role": "secondary",
+        "displayName": "Sand Lit",
+        "canonical": "#DDB385",
+        "oklch": "oklch(79.3% 0.078 68.9)",
+        "tonalRamp": [
+          "#170700",
+          "#351E00",
+          "#5A3704",
+          "#7A5528",
+          "#9F784B",
+          "#C59C6F",
+          "#ECC293",
+          "#FEEBD7"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Key Ink",
+        "canonical": "#1E1716",
+        "oklch": "oklch(21.3% 0.012 27.6)",
+        "tonalRamp": [
+          "#100909",
+          "#292221",
+          "#463E3C",
+          "#645B5A",
+          "#877E7C",
+          "#ACA2A1",
+          "#D2C8C6",
+          "#F6ECEA"
+        ]
+      },
+      "tinta-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#5E4F48",
+        "oklch": "oklch(44.1% 0.023 46.5)",
+        "tonalRamp": [
+          "#130804",
+          "#2E211B",
+          "#4A3C35",
+          "#695A53",
+          "#8D7C75",
+          "#B2A199",
+          "#D8C6BE",
+          "#FDEAE2"
+        ]
+      },
+      "papel-on-granate": {
+        "role": "neutral",
+        "displayName": "Paper on Maroon",
+        "canonical": "#F0D9CF",
+        "oklch": "oklch(90.1% 0.029 45.0)",
+        "tonalRamp": [
+          "#150703",
+          "#302018",
+          "#4D3B33",
+          "#6C5950",
+          "#907B72",
+          "#B59F96",
+          "#DCC5BB",
+          "#FFEAE0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Tómbola 717 and the outlined closer watermark. Numerals only."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Page-hero h1 and closer h2."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s, paired with a lead in the section head."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Clause, step and ticket h3s; board rows, tabs, FAQ questions, quotes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy, 36 to 62ch."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Leads in soft ink."
+      },
+      "label": {
+        "displayName": "Serial",
+        "purpose": "All printed data: serials, dates, fractions, formats, Premio lines, FAQ numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper",
+        "value": "0 1px 0 rgba(30,23,22,0.06), 0 12px 20px -14px rgba(62,12,12,0.4)",
+        "purpose": "Resting tickets, fractions, catalog tickets."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 0 rgba(30,23,22,0.06), 0 18px 28px -16px rgba(62,12,12,0.45)",
+        "purpose": "Hovered paper, modal card, mobile drawer."
+      },
+      {
+        "name": "paper-on-maroon",
+        "value": "0 18px 28px -16px rgba(30,5,5,0.6)",
+        "purpose": "Service ticket over the maroon talonario field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default for state changes, reveals, stub tear (450ms), press (160ms)."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Colour-plate registration (clip-path 1000ms) and board media reveal (650ms)."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Mobile nav drawer (420ms)."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 700ms + translateY(18px) 800ms, ease-out, staggered by --d",
+        "purpose": "Content entrance; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Sand action block with ink key line; inverts to maroon on press.",
+      "html": "<button class=\"ds-btn\">Pedir este billete <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);} .ds-btn{display:inline-flex;align-items:center;gap:.65rem;min-height:52px;padding:.85rem 1.5rem;font-family:var(--font-body);font-weight:600;font-size:1rem;line-height:1.1;color:var(--tinta);background:var(--arena);border:1.5px solid var(--tinta);border-radius:var(--radius);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease;} .ds-btn svg{transition:transform 200ms var(--ease-out);} .ds-btn:hover{background:var(--arena-hover);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn:active{transform:scale(.97);background:var(--granate);color:var(--papel);} .ds-btn:focus-visible{outline:2px solid var(--granate);outline-offset:3px;}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Secondary action on paper; hover to closing maroon.",
+      "html": "<button class=\"ds-btn ds-btn--ink\">Ver servicios <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);} .ds-btn{display:inline-flex;align-items:center;gap:.65rem;min-height:52px;padding:.85rem 1.5rem;font-family:var(--font-body);font-weight:600;font-size:1rem;line-height:1.1;color:var(--tinta);background:var(--arena);border:1.5px solid var(--tinta);border-radius:var(--radius);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease;} .ds-btn svg{transition:transform 200ms var(--ease-out);} .ds-btn:hover{background:var(--arena-hover);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn:active{transform:scale(.97);background:var(--granate);color:var(--papel);} .ds-btn:focus-visible{outline:2px solid var(--granate);outline-offset:3px;} .ds-btn--ink{background:var(--tinta);color:var(--papel);} .ds-btn--ink:hover{background:var(--granate-deep);}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Transparent outlined action beside a primary on maroon fields.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn ds-btn--line\">gabrielavvs@outlook.com</button></div>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);} .ds-btn{display:inline-flex;align-items:center;gap:.65rem;min-height:52px;padding:.85rem 1.5rem;font-family:var(--font-body);font-weight:600;font-size:1rem;line-height:1.1;color:var(--tinta);background:var(--arena);border:1.5px solid var(--tinta);border-radius:var(--radius);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease;} .ds-btn svg{transition:transform 200ms var(--ease-out);} .ds-btn:hover{background:var(--arena-hover);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn:active{transform:scale(.97);background:var(--granate);color:var(--papel);} .ds-btn:focus-visible{outline:2px solid var(--granate);outline-offset:3px;} .ds-field{background:var(--granate-deep);padding:1.5rem;color:var(--papel);} .ds-btn--line{background:transparent;color:currentColor;border-color:currentColor;} .ds-btn--line:hover{background:rgba(212,163,115,.18);} .ds-btn--line:focus-visible{outline-color:var(--arena);}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Text links with a dashed perforation under the active or hovered link; compact sand button at the end.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Inicio</a><a href=\"#\">Servicios</a><a href=\"#\">Portafolio</a><button class=\"ds-btn ds-btn--sm\">Colaborar <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></nav>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);} .ds-btn{display:inline-flex;align-items:center;gap:.65rem;min-height:52px;padding:.85rem 1.5rem;font-family:var(--font-body);font-weight:600;font-size:1rem;line-height:1.1;color:var(--tinta);background:var(--arena);border:1.5px solid var(--tinta);border-radius:var(--radius);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease;} .ds-btn svg{transition:transform 200ms var(--ease-out);} .ds-btn:hover{background:var(--arena-hover);} .ds-btn:hover svg{transform:translateX(3px);} .ds-btn:active{transform:scale(.97);background:var(--granate);color:var(--papel);} .ds-btn:focus-visible{outline:2px solid var(--granate);outline-offset:3px;} .ds-nav{display:flex;align-items:center;gap:.25rem;background:var(--papel);padding:1rem;font-family:var(--font-body);} .ds-nav a{position:relative;padding:.6rem .9rem;font-weight:500;font-size:.95rem;color:var(--tinta);text-decoration:none;} .ds-nav a::after{content:'';position:absolute;left:.9rem;right:.9rem;bottom:.3rem;border-top:2px dashed var(--granate);transform:scaleX(0);transform-origin:left;transition:transform 250ms var(--ease-out);} .ds-nav a[aria-current=page]::after,.ds-nav a:hover::after{transform:scaleX(1);} .ds-nav a:focus-visible{outline:2px solid var(--granate);outline-offset:3px;} .ds-btn--sm{min-height:44px;padding:.6rem 1.1rem;margin-left:.75rem;}"
+    },
+    {
+      "name": "Fraction Chips",
+      "kind": "chip",
+      "refersTo": "fraction-chip",
+      "description": "Printed mono fractions; the one you hold is filled maroon.",
+      "html": "<div class=\"ds-fractions\"><span>Estrategia</span><span>Producción</span><span>Edición</span><span>Publicación</span></div>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);}  .ds-fractions{display:flex;flex-wrap:wrap;gap:.35rem;background:var(--papel-card);padding:1rem;} .ds-fractions span{display:grid;place-items:center;min-width:2.6rem;height:1.7rem;padding-inline:.4rem;font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--granate);border:1px solid rgba(143,29,29,.45);border-radius:3px;} .ds-fractions span:first-child{background:var(--granate);color:var(--papel);border-color:var(--granate);}"
+    },
+    {
+      "name": "Choice List",
+      "kind": "custom",
+      "refersTo": "choice-row-selected",
+      "description": "Talonario tabs, board rows and filters: the selected option fills sand.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\"><span>017</span>Contenido orgánico</button><button role=\"tab\" aria-selected=\"false\"><span>117</span>Edición de video</button><button role=\"tab\" aria-selected=\"false\"><span>217</span>Guiones y estrategia</button></div>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);}  .ds-tabs{display:flex;flex-direction:column;background:var(--granate);padding:1rem;border-top:1px solid rgba(243,233,220,.3);} .ds-tabs button{display:flex;align-items:baseline;gap:1rem;padding:.95rem .5rem;text-align:left;font-family:var(--font-display);font-size:1.3rem;font-weight:650;letter-spacing:-.015em;font-variation-settings:'wdth' 85;color:var(--papel-on-granate);background:none;border:0;border-bottom:1px solid rgba(243,233,220,.3);cursor:pointer;transition:color 200ms ease,background-color 200ms ease;} .ds-tabs span{font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;min-width:2.75rem;opacity:.75;} .ds-tabs [aria-selected=true]{color:var(--tinta);background:var(--arena);padding-left:1rem;} .ds-tabs [aria-selected=true] span{opacity:1;} .ds-tabs [aria-selected=false]:hover{color:var(--papel);background:rgba(243,233,220,.06);} .ds-tabs button:focus-visible{outline:2px solid var(--arena);outline-offset:3px;}"
+    },
+    {
+      "name": "Hero Ticket with Stub",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "Signature landscape ticket: serial strip, rosette behind display numerals, perforated maroon stub that tears on hover.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-ticket__body\"><div class=\"ds-ticket__top\"><span>Billete original</span><span>Serie SC · N.º 000717</span></div><h2>Que tu marca sea el número que todos recuerdan.</h2><div class=\"ds-ticket__num\">717</div></div><button class=\"ds-stub\"><span class=\"ds-stub__title\">Arranca aquí y hablemos.</span><span class=\"ds-stub__cta\">Escríbenos</span></button></div>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);}  .ds-ticket{display:grid;grid-template-columns:1fr 200px;background:var(--papel-card);border:1.5px solid var(--linea);border-radius:var(--radius);box-shadow:var(--shadow-paper);max-width:640px;} .ds-ticket__body{padding:1.25rem 1.5rem;} .ds-ticket__top{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.9rem;font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--granate);border-bottom:1px solid rgba(143,29,29,.3);} .ds-ticket h2{margin:1rem 0 0;font-family:var(--font-display);font-weight:750;font-size:2rem;line-height:1.02;letter-spacing:-.03em;font-variation-settings:'wdth' 85;color:var(--tinta);} .ds-ticket__num{font-family:var(--font-display);font-weight:800;font-size:5rem;line-height:1;letter-spacing:-.05em;font-variation-settings:'wdth' 75;color:var(--granate);} .ds-stub{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.25rem;padding:1.5rem 1.25rem;text-align:left;color:var(--papel);background:var(--granate);border:0;border-radius:0 5px 5px 0;cursor:pointer;transform-origin:0 100%;transition:transform 450ms var(--ease-out);font-family:var(--font-body);} .ds-stub::before{content:'';position:absolute;top:16px;bottom:16px;left:-1px;border-left:2px dashed rgba(243,233,220,.85);} .ds-stub__title{font-family:var(--font-display);font-weight:750;font-size:1.6rem;line-height:.98;letter-spacing:-.03em;font-variation-settings:'wdth' 80;} .ds-stub__cta{padding:.95rem 1rem;color:var(--tinta);background:var(--arena);border:1.5px solid var(--tinta);border-radius:var(--radius);font-weight:600;transition:background-color 200ms ease;} .ds-stub:hover{transform:translateX(8px) rotate(1.4deg);} .ds-stub:hover .ds-stub__cta{background:var(--arena-hover);} .ds-stub:active{transform:translateX(14px) rotate(2.6deg);transition-duration:160ms;} .ds-stub:active .ds-stub__cta{background:var(--papel);} .ds-stub:focus-visible{outline:2px solid var(--arena);outline-offset:3px;}"
+    },
+    {
+      "name": "Testimonial Fraction",
+      "kind": "card",
+      "description": "Tilted paper fraction with mono head, display quote and a printed Premio line.",
+      "html": "<figure class=\"ds-fraction\"><div class=\"ds-fraction__head\"><span>Fracción 1/3</span><span>Restaurante</span></div><blockquote>Ahora publicamos cada semana sin pensar en ello.</blockquote><p class=\"ds-fraction__prize\"><span>Premio</span><span>+42% de alcance mensual · 3 meses</span></p></figure>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);}  .ds-fraction{margin:0;max-width:360px;background:var(--papel-card);border:1.5px solid var(--linea);border-radius:var(--radius);box-shadow:var(--shadow-paper);rotate:-1.2deg;padding-bottom:1.25rem;transition:rotate 450ms var(--ease-out),box-shadow 300ms ease,translate 450ms var(--ease-out);} .ds-fraction:hover{rotate:0deg;translate:0 -4px;box-shadow:var(--shadow-lift);} .ds-fraction__head,.ds-fraction__prize{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--granate);} .ds-fraction__head{padding:.9rem 1.25rem;border-bottom:2px dashed rgba(143,29,29,.4);} .ds-fraction blockquote{margin:0;padding:1.5rem 1.25rem 1.25rem;font-family:var(--font-display);font-size:1.25rem;font-weight:500;line-height:1.3;letter-spacing:-.01em;font-variation-settings:'wdth' 92;color:var(--tinta);} .ds-fraction__prize{margin:0 1.25rem;padding:.7rem 0 .1rem;border-top:1px solid rgba(143,29,29,.35);} .ds-fraction__prize span:last-child{color:var(--tinta);}"
+    },
+    {
+      "name": "Ticket Reverse FAQ",
+      "kind": "custom",
+      "description": "Aged-paper band with punched-hole top edge, microtext line and mono-numbered conditions.",
+      "html": "<section class=\"ds-reverse\"><p class=\"ds-micro\">717 SOCIAL CREATIVE · CONDICIONES DEL SORTEO · 717 SOCIAL CREATIVE · CONDICIONES DEL SORTEO</p><button class=\"ds-q\" aria-expanded=\"false\"><span class=\"ds-n\">01</span><span class=\"ds-t\">¿Cómo es el proceso de trabajo?</span><span class=\"ds-i\"></span></button></section>",
+      "css": ":host{--granate:#8F1D1D;--granate-deep:#6B1515;--granate-night:#3E0C0C;--papel:#F3E9DC;--papel-card:#F8F1E7;--papel-deep:#E9D9C4;--arena:#D4A373;--arena-hover:#DDB385;--tinta:#1E1716;--tinta-soft:#5E4F48;--papel-on-granate:#F0D9CF;--linea:rgba(30,23,22,.85);--radius:6px;--font-display:'Bricolage Grotesque','Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);--shadow-paper:0 1px 0 rgba(30,23,22,.06),0 12px 20px -14px rgba(62,12,12,.4);--shadow-lift:0 2px 0 rgba(30,23,22,.06),0 18px 28px -16px rgba(62,12,12,.45);}  .ds-reverse{position:relative;background:var(--papel-deep);border-top:1.5px solid var(--tinta);padding:2rem 1.5rem 1rem;} .ds-reverse::before{content:'';position:absolute;inset:6px 0 auto;height:10px;background:var(--papel);-webkit-mask:radial-gradient(circle at 9px 5px,#000 3px,transparent 3.5px) 0 0/18px 10px repeat-x;mask:radial-gradient(circle at 9px 5px,#000 3px,transparent 3.5px) 0 0/18px 10px repeat-x;} .ds-micro{margin:0;overflow:hidden;white-space:nowrap;padding:.35rem 0;font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.05em;color:var(--granate);border-top:1.5px solid var(--tinta);border-bottom:1px solid rgba(30,23,22,.25);} .ds-q{display:flex;align-items:center;gap:.75rem;width:100%;padding:1.25rem 0;text-align:left;background:none;border:0;border-bottom:1px solid rgba(30,23,22,.25);cursor:pointer;font-family:var(--font-display);font-size:1.2rem;font-weight:650;letter-spacing:-.01em;font-variation-settings:'wdth' 90;color:var(--tinta);} .ds-n{width:2.25rem;font-family:var(--font-mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;color:var(--granate);} .ds-t{flex:1;} .ds-i{position:relative;width:22px;height:22px;color:var(--granate);} .ds-i::before,.ds-i::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;translate:-50% -50%;transition:rotate 250ms var(--ease-out);} .ds-i::after{rotate:90deg;} .ds-q:hover .ds-i::after,.ds-q[aria-expanded=true] .ds-i::after{rotate:0deg;} .ds-q:focus-visible{outline:2px solid var(--granate);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Billete 717",
+    "overview": "The studio's name is already a number, so the site is printed as the winning ticket. Every surface is a piece of security paper or a flat ink field laid on a table: cream paper with fine maroon guilloché, maroon and ink fields sealed by a dark key line, perforations that separate fractions, and serial data set in tabular mono. Display numerals are poster-scale and condensed; everything else stays quiet and legible so the print devices read as craft rather than costume.\n\nDensity is editorial and generous: sections breathe on a fluid vertical rhythm, content sits in asymmetric two-column grids, and the colour fields alternate paper, maroon and ink to pace the scroll like the faces of a ticket. Motion is printing, not bouncing: colour plates register left to right, the tómbola reels roll to 717, the stub tears along its perforation. No gradients, no glass.",
+    "keyCharacteristics": [
+      "Cream security paper with a faint fibre noise over the whole page.",
+      "Maroon guilloché rosettes, drawn as hairline SVG, behind display type or empty paper only.",
+      "Flat colour fields (maroon, deep maroon, ink) sealed by a 1.5px ink key line.",
+      "Dashed perforations and punched holes as the only dividers with character.",
+      "Mono tabular serials for every piece of printed data (series, dates, fractions, formats).",
+      "Sand appears only where the visitor acts or chooses."
+    ],
+    "rules": [
+      {
+        "name": "The Sand Means Act Rule",
+        "body": "Sand appears only where the user acts or chooses: buttons, the selected option in a choice list, the stub CTA, a targeted ticket, focus on dark grounds. Never as a label, ornament, numeral or decorative bar.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "No gradients as visible styling. Colour arrives in flat plates. Gradients are allowed only as functional masks (punched holes, the tómbola reel fade) or as hard-stop fills that print a solid line (the headline underline, the stub barcode).",
+        "section": "colors"
+      },
+      {
+        "name": "The Key Line Rule",
+        "body": "Paper surfaces that hold content are sealed by a 1.5px ink line. Inner maroon rules at 0.3 to 0.45 alpha separate printed bands inside a ticket.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Jobs Rule",
+        "body": "Display face for headings and numerals, Onest for reading, mono for printed data. Mono never sets prose; Onest never sets a serial.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow or kicker labels above headings. A section head is a heading and its lead, nothing above. The ticket's header serial strip (series, date, edition) is printed data on the ticket itself and is allowed; a mono label floating above an h1 or h2 is not.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Order Rule",
+        "body": "Number content only when the order is real. Display-scale numerals are for genuine sequences (the four process steps). Unordered content (services, portfolio, testimonials) gets no 01/02/03 section numbering. The FAQ's mono condition numbers are the one sanctioned exception because they are the printed clauses of the ticket reverse.",
+        "section": "typography"
+      },
+      {
+        "name": "The Table Rule",
+        "body": "Only loose paper casts a shadow. Colour fields and bands are flat; depth between them comes from plate colour and perforations.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Perforation Rule",
+        "body": "A dashed line means \"this tears off here\": use it where a fraction, stub, head or closing field separates. Plain solid hairlines are for list rows.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Guilloché Placement Rule",
+        "body": "Guilloché line-work (hairline rosettes, 0.35 stroke in a 200-unit viewBox) sits only behind display type or empty paper, never under body copy. Page headers carry no rosette. On maroon fields it prints in papel at about 0.16 opacity; on paper in granate.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep sand (#D4A373) for buttons, selected options, the stub CTA and dark-field focus rings only.",
+      "**Do** set every serial, date, fraction, format and prize line in JetBrains Mono 500, uppercase, 0.08em, tabular numerals.",
+      "**Do** seal content-bearing paper with a 1.5px ink key line and separate its head with a 2px dashed perforation.",
+      "**Do** place guilloché behind display type or on empty paper; print it in papel at about 0.16 opacity on maroon fields.",
+      "**Do** write testimonial figures as a printed \"Premio\" mono line under the quote.",
+      "**Do** build the FAQ as the ticket reverse: perforated top edge, microtext line, numbered conditions in mono.",
+      "**Do** animate like a press: colour plates register left to right (clip-path, 1000ms ease-in-out), reveals rise 18px with strong ease-out, no bounces; honour reduced motion.",
+      "**Do** invert maroon and paper on press."
+    ],
+    "donts": [
+      "**Don't** put eyebrow or kicker labels above headings; only the ticket header serial strip carries mono data above content.",
+      "**Don't** number unordered content (services, portfolio, testimonials); display numerals are for real sequences like the process steps.",
+      "**Don't** use gradients as visible styling, or glass and backdrop blur; masks for punched holes and reel fades are fine.",
+      "**Don't** run guilloché under body copy, and don't put a rosette in page headers.",
+      "**Don't** turn figures into stat slabs or big-number cards.",
+      "**Don't** use sand for labels, headings, numerals, bullets or decorative bars.",
+      "**Don't** cast shadows from colour fields or bands, and don't use hard offset shadows."
+    ]
+  }
+}
