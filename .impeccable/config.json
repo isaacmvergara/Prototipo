@@ -110,6 +110,33 @@
         ],
         "createdAt": "2026-12-04T01:01:40.644Z",
         "reason": "body overflow-x: clip only prevents horizontal scroll; no tooltips or popovers escape the body"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T02:28:38.873Z",
+        "reason": "Cartelera direction: short condensed-caps lead lines (under 80 chars) pinned by the client's reference design"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "servicios.html"
+        ],
+        "createdAt": "2026-12-11T02:28:38.888Z",
+        "reason": "Cartelera direction: short condensed-caps lead lines (under 80 chars) pinned by the client's reference design"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "portafolio.html"
+        ],
+        "createdAt": "2026-12-11T02:28:38.903Z",
+        "reason": "Cartelera direction: short condensed-caps lead lines (under 80 chars) pinned by the client's reference design"
       }
     ]
   }
